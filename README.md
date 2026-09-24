@@ -105,7 +105,7 @@ jobs:
   refproof:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: maoji-y/refproof@v0
         with:
           files: paper/references.bib     # several files: separate with spaces
