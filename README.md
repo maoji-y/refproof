@@ -5,12 +5,14 @@
 **Catch fake, wrong and retracted references before your reviewers do.**
 
 [**Try it in your browser →**](https://maoji-y.github.io/refproof/?demo) &nbsp;·&nbsp;
-[Command line](#command-line) &nbsp;·&nbsp; [GitHub Action](#github-action) &nbsp;·&nbsp; [中文说明](README.zh-CN.md)
+[Command line](#command-line) &nbsp;·&nbsp; [GitHub Action](#github-action) &nbsp;·&nbsp; [中文说明](https://github.com/maoji-y/refproof/blob/main/README.zh-CN.md)
 
+[![Marketplace](https://img.shields.io/badge/marketplace-refproof-blue?logo=github)](https://github.com/marketplace/actions/refproof)
 [![CI](https://github.com/maoji-y/refproof/actions/workflows/ci.yml/badge.svg)](https://github.com/maoji-y/refproof/actions/workflows/ci.yml)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+[![PyPI](https://img.shields.io/pypi/v/refproof)](https://pypi.org/project/refproof/)
+[![Python](https://img.shields.io/pypi/pyversions/refproof)](https://pypi.org/project/refproof/)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/maoji-y/refproof/blob/main/LICENSE)
 
 </div>
 
@@ -22,7 +24,7 @@ which references are wrong and, when it can, what the right one is.
 It reads **BibTeX, LaTeX, Word (.docx), RIS and pasted text**. No API keys are needed, and
 the browser version sends no file anywhere.
 
-<p align="center"><img src="docs/screenshot.png" width="760" alt="refproof finding a retracted paper, an invented reference and a wrong DOI"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/maoji-y/refproof/main/docs/screenshot.png" width="760" alt="refproof finding a retracted paper, an invented reference and a wrong DOI"></p>
 
 ## What it catches
 
@@ -49,7 +51,7 @@ DataCite and OpenAlex APIs.
 ### Command line
 
 ```bash
-pipx install git+https://github.com/maoji-y/refproof    # or: pip install git+https://…
+pipx install refproof          # or: pip install refproof, or: uvx refproof paper.bib
 ```
 
 ```console

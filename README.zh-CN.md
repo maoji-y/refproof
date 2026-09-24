@@ -32,7 +32,7 @@ refproof 把参考文献表里的每一条拿到 **Crossref、arXiv、OpenAlex**
 **命令行**：
 
 ```bash
-pipx install git+https://github.com/maoji-y/refproof
+pipx install refproof
 refproof paper.bib            # BibTeX
 refproof 论文.docx             # Word：优先读 Zotero / Mendeley / EndNote 域代码，否则读"参考文献"标题后的列表
 refproof main.tex             # 只查 main.tex 里实际引用的条目
