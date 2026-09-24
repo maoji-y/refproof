@@ -1,0 +1,102 @@
+% A bibliography with the kinds of mistakes refproof catches.
+% Run:  refproof examples/demo.bib
+
+% --- correct entries -------------------------------------------------------------------
+
+@article{bastankhah2014,
+  author  = {Bastankhah, Majid and Port{\'e}-Agel, Fernando},
+  title   = {A new analytical model for wind-turbine wakes},
+  journal = {Renewable Energy},
+  year    = {2014},
+  volume  = {70},
+  pages   = {116--123},
+  doi     = {10.1016/j.renene.2014.01.002}
+}
+
+@inproceedings{vaswani2017,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and
+               Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention is All you Need},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {30},
+  year      = {2017}
+}
+
+@article{he2015resnet,
+  author  = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title   = {Deep Residual Learning for Image Recognition},
+  journal = {arXiv preprint arXiv:1512.03385},
+  year    = {2015}
+}
+
+% --- the DOI points to someone else's paper (typo in the last digit) ---------------------
+
+@article{lecun2015,
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title   = {Deep learning},
+  journal = {Nature},
+  volume  = {521},
+  pages   = {436--444},
+  year    = {2015},
+  doi     = {10.1038/nature14536}
+}
+
+% --- the DOI does not exist -------------------------------------------------------------
+
+@article{porteagel2020,
+  author  = {Port{\'e}-Agel, Fernando and Bastankhah, Majid and Shamsoddin, Sina},
+  title   = {Wind-turbine and wind-farm flows: A review},
+  journal = {Boundary-Layer Meteorology},
+  volume  = {174},
+  pages   = {1--59},
+  year    = {2020},
+  doi     = {10.1007/s10546-019-99473-0}
+}
+
+% --- plausible, well-formatted, and invented (typical of LLM-written drafts) ------------
+
+@article{zhang2022graph,
+  author  = {Zhang, Wei and Larsen, Gunner C. and Andersen, S{\o}ren J.},
+  title   = {Graph transformer surrogates for yaw-steered floating wind farm wakes},
+  journal = {Journal of Fluid Mechanics},
+  volume  = {945},
+  pages   = {A12},
+  year    = {2022}
+}
+
+@inproceedings{chen2021contrastive,
+  author    = {Chen, Lin and Hinton, Geoffrey},
+  title     = {Contrastive diffusion priors for few-shot neural radiance fields},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2021}
+}
+
+% --- real paper, wrong year / wrong first author ----------------------------------------
+
+@article{bastankhah2016yaw,
+  author  = {Bastankhah, Majid and Port{\'e}-Agel, Fernando},
+  title   = {Experimental and theoretical study of wind turbine wakes in yawed conditions},
+  journal = {Journal of Fluid Mechanics},
+  year    = {2019}
+}
+
+@article{hinton2017attention,
+  author  = {Hinton, Geoffrey and Vaswani, Ashish},
+  title   = {Attention is all you need},
+  journal = {NeurIPS},
+  year    = {2017}
+}
+
+% --- retracted --------------------------------------------------------------------------
+
+@article{wakefield1998,
+  author  = {Wakefield, A. J. and Murch, S. H. and Anthony, A. and others},
+  title   = {Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive
+             developmental disorder in children},
+  journal = {The Lancet},
+  volume  = {351},
+  number  = {9103},
+  pages   = {637--641},
+  year    = {1998},
+  doi     = {10.1016/S0140-6736(97)11096-0}
+}

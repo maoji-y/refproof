@@ -1,0 +1,20 @@
+name: Release to PyPI
+
+# Manual for now. Before the first run, set up PyPI "trusted publishing" for this
+# repository and workflow (pypi.org -> Publishing), with environment name "pypi".
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1

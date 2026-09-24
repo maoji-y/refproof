@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>refproof · are your references real?</title>
+<meta name="description" content="Catch fake, wrong and retracted references in your paper. Checks BibTeX, Word, RIS, LaTeX and pasted reference lists against Crossref, arXiv and OpenAlex, in your browser.">
+<meta property="og:title" content="refproof · are your references real?">
+<meta property="og:description" content="Catch fake, wrong and retracted references before your reviewers do. Free, open source, runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a7f5a'/><path d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">✓</span>refproof</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#cli">CLI &amp; CI</a>
+    <a class="gh" href="https://github.com/maoji-y/refproof">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Are your references real?</h1>
+    <p class="lede">refproof looks up every entry of your bibliography in Crossref, arXiv and
+      OpenAlex. It flags references that do not exist, DOIs that point to someone else's paper,
+      wrong authors or years, and retracted work.</p>
+  </section>
+
+  <section class="card input" aria-label="Input">
+    <div id="drop" class="drop" tabindex="0">
+      <strong>Drop a file here</strong>
+      <span>.bib · .docx · .ris · .tex · .txt &nbsp;—&nbsp; or <label class="linkish">browse<input id="file" type="file" multiple accept=".bib,.bibtex,.docx,.ris,.tex,.txt,.md" hidden></label></span>
+      <span id="files" class="files"></span>
+    </div>
+    <textarea id="paste" spellcheck="false" placeholder="…or paste a reference list: numbered, APA, IEEE, Vancouver, Harvard or GB/T 7714, one reference per line or paragraph."></textarea>
+    <div class="actions">
+      <button id="run" class="primary" disabled>Check references</button>
+      <button id="demo" class="ghost">Try an example</button>
+      <span id="status" class="status" role="status">Loading the checker…</span>
+    </div>
+    <details class="options">
+      <summary>Options</summary>
+      <label>Your e-mail <small>optional; Crossref and OpenAlex give faster access to polite clients</small>
+        <input id="mailto" type="email" autocomplete="email" placeholder="you@university.edu"></label>
+      <label>OpenAlex API key <small>optional; free at openalex.org, helps with long bibliographies</small>
+        <input id="oakey" type="text" autocomplete="off" spellcheck="false"></label>
+    </details>
+    <p class="privacy">Your file stays in your browser. Only titles, authors and DOIs are sent to
+      the public APIs of Crossref, DataCite and OpenAlex.</p>
+  </section>
+
+  <section id="results" class="results" hidden aria-live="polite">
+    <div class="res-head">
+      <div>
+        <h2 id="res-title">Results</h2>
+        <p id="res-sub" class="sub"></p>
+      </div>
+      <div class="exports">
+        <button id="copy" class="ghost small">Copy Markdown</button>
+        <button id="download" class="ghost small">Download JSON</button>
+      </div>
+    </div>
+    <div id="bar" class="bar" aria-hidden="true"><span></span></div>
+    <div id="chips" class="chips" role="toolbar" aria-label="Filter by result"></div>
+    <ol id="list" class="list"></ol>
+  </section>
+
+  <section id="how" class="how">
+    <h2>What it catches</h2>
+    <div class="grid">
+      <div><span class="pill error">Not found</span><p>No work with this title and these authors exists in Crossref, arXiv or OpenAlex. The typical invented reference.</p></div>
+      <div><span class="pill error">Wrong DOI</span><p>The DOI is real but belongs to a different paper. refproof tells you the right one.</p></div>
+      <div><span class="pill error">DOI not found</span><p>The DOI was never registered, often a typo or a made-up number.</p></div>
+      <div><span class="pill error">Retracted</span><p>The paper was retracted or withdrawn, from Crossref and Retraction Watch data.</p></div>
+      <div><span class="pill warning">Mismatch</span><p>The paper exists, but the year, first author or title in your citation is wrong.</p></div>
+      <div><span class="pill warning">Unverified</span><p>Books, reports, theses and some non-English work are often not indexed, so they can't be confirmed.</p></div>
+    </div>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Read.</strong> BibTeX, RIS, LaTeX, pasted text and Word files. For Word it uses the data stored by Zotero, Mendeley or EndNote when present, and otherwise reads the typed reference list.</li>
+      <li><strong>Resolve.</strong> DOIs go to Crossref and to the DOI's own registration agency. References without a DOI are searched by title in Crossref, arXiv and OpenAlex.</li>
+      <li><strong>Compare strictly.</strong> A search hit counts only if its title, first author and year agree with your citation. Search engines always return <em>something</em>, so the top hit is never trusted blindly.</li>
+    </ol>
+  </section>
+
+  <section id="cli" class="how">
+    <h2>Command line and CI</h2>
+    <pre><code>pipx install git+https://github.com/maoji-y/refproof
+refproof paper.bib
+refproof manuscript.docx
+refproof main.tex          # only the entries cited in main.tex</code></pre>
+    <p>As a GitHub Action, it adds a comment to every wrong reference in the pull request:</p>
+    <pre><code>- uses: maoji-y/refproof@v0
+  with:
+    files: paper/references.bib</code></pre>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>refproof is open source (MIT).</span>
+  <span>Metadata: <a href="https://www.crossref.org/">Crossref</a>, <a href="https://datacite.org/">DataCite</a>, <a href="https://openalex.org/">OpenAlex</a>.</span>
+  <span>A missing record is evidence, not proof: always check flagged references yourself.</span>
+</footer>
+
+<template id="item-tpl">
+  <li class="item">
+    <div class="row">
+      <span class="pill"></span>
+      <code class="key"></code>
+      <span class="where"></span>
+    </div>
+    <p class="raw"></p>
+    <ul class="notes"></ul>
+    <div class="links"></div>
+  </li>
+</template>
+</body>
+</html>

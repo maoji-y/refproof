@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "refproof"
+dynamic = ["version"]
+description = "Catch fake, wrong and retracted references in your paper's bibliography."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "refproof contributors" }]
+keywords = ["citations", "bibliography", "references", "bibtex", "latex", "docx", "doi",
+            "crossref", "retraction", "hallucination", "academic-writing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Text Processing :: Markup :: LaTeX",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/maoji-y/refproof"
+"Web app" = "https://maoji-y.github.io/refproof/"
+Issues = "https://github.com/maoji-y/refproof/issues"
+
+[project.scripts]
+refproof = "refproof.cli:run"
+
+[tool.hatch.version]
+path = "src/refproof/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
