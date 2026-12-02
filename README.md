@@ -168,7 +168,7 @@ a correct retraction.
 |---|---|---|
 | `-f, --format` | `text` | `text`, `markdown`, `json` or `github` (annotations + job summary) |
 | `-a, --all` | off | also list verified references |
-| `--fail-on` | `error` | exit with status 1 on `error`, `warning`, or `never` |
+| `--fail-on` | `error` | Exit with status 1 for errors (`error`) or for warnings and errors (`warning`). With `never`, findings do not affect the exit status. |
 | `--mailto` | `$REFPROOF_MAILTO` | your e-mail; Crossref and OpenAlex serve polite clients faster |
 | `--openalex-key` | `$OPENALEX_API_KEY` | free key from openalex.org; anonymous OpenAlex search is throttled under load |
 | `--no-openalex` | off | Crossref and arXiv only |
