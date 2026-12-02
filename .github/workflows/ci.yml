@@ -12,7 +12,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.9", "3.12", "3.14"]
-    runs-on: ${{ matrix.os }}
+    # setup-python has no Python 3.9 build for Ubuntu 26.04.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && matrix.python == '3.9' && 'ubuntu-24.04' || matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
